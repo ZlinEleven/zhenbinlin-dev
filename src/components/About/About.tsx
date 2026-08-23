@@ -1,7 +1,6 @@
 import avatar from '../../assets/images/formal_profile_picture.jpg';
 import { RESUME_URL } from '../../data/navbarTabs';
 import { Button, ScrollLink } from '../ui';
-import LifeCarousel from './LifeCarousel';
 
 const About = () => {
   return (
@@ -63,24 +62,6 @@ const About = () => {
             </div>
           </div>
         </div>
-
-        <details className="group mt-20 rounded-xl border border-border bg-background">
-          <summary className="cursor-pointer list-none px-6 py-4 font-medium text-foreground transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center justify-between gap-2">
-              Beyond code — life moments
-              <span className="text-muted transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none">
-                ▾
-              </span>
-            </span>
-          </summary>
-          <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
-            <div className="overflow-hidden">
-              <div className="border-t border-border px-4 pb-6 pt-4">
-                <LifeCarousel />
-              </div>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
   );
