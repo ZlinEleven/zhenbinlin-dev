@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react';
 import type { Skill } from '../data/skills';
 
 /** 'YYYY-MM' */
@@ -5,15 +6,17 @@ export type YearMonth = `${number}-${number}`;
 
 export interface Experience {
   id: string;
+  /** Marks the role on the timeline. Pick one that says what the work was. */
+  icon: LucideIcon;
   company: string;
-  /** How the skill picker refers to this role, when the company name alone is ambiguous. */
+  /** How the skills sentence refers to this, if not by its plain name: "I’ve used AWS at …" */
   shortName?: string;
   role: string;
   location?: string;
   start: YearMonth;
   /** Leave out for a current role. */
   end?: YearMonth;
-  /** The one line people see before opening the row. */
+  /** The one line people see before opening the details. */
   summary: string;
   bullets: string[];
   /** Only skills the bullets back up. */
@@ -23,6 +26,8 @@ export interface Experience {
 export interface Project {
   id: string;
   title: string;
+  /** Completes "I’ve used React to build …" when the title alone doesn’t read well. */
+  shortName?: string;
   summary: string;
   bullets: string[];
   tech: string[];
@@ -38,7 +43,10 @@ export interface School {
   location: string;
   start: YearMonth;
   end?: YearMonth;
-  notes: string;
+  notes: string[];
+  logo: string;
+  /** Background in the school's own colour. */
+  tint: string;
 }
 
 export interface Course {

@@ -6,18 +6,29 @@ import Coursework from './Coursework';
 
 const Education = () => {
   return (
-    <Section id="education" title="Education">
-      <div className="role-list">
+    <Section
+      id="education"
+      title="Education"
+      subtitle="Undergraduate at Stony Brook, graduate study at Georgia Tech."
+    >
+      <div className="grid gap-6 md:grid-cols-2">
         {schools.map((school) => (
-          <article key={school.name} className="role role-static">
-            <h3 className="role-company">{school.name}</h3>
-            <div className="role-main">
-              <p>
-                {school.degree}, {school.location}
-              </p>
-              <p className="text-muted">{school.notes}</p>
-            </div>
-            <p className="role-dates">{formatRange(school.start, school.end)}</p>
+          <article
+            key={school.name}
+            className="rounded-2xl p-6 sm:p-8"
+            style={{ backgroundColor: school.tint }}
+          >
+            <img src={school.logo} alt="" width={80} height={80} className="size-20" />
+            <h3 className="mt-5 text-xl font-semibold">{school.name}</h3>
+            <p>
+              {school.degree}, {school.location}
+            </p>
+            <p>{formatRange(school.start, school.end)}</p>
+            <ul className="mt-4 space-y-1">
+              {school.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
           </article>
         ))}
       </div>

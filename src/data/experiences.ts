@@ -1,8 +1,10 @@
+import { Bot, Cpu, Database, Globe, Headset, Network, Package, Search, ShieldCheck } from 'lucide-react';
 import type { Experience } from '../types';
 
 export const industryExperiences: Experience[] = [
   {
     id: 'capital-one',
+    icon: Package,
     start: '2026-08',
     company: 'Capital One',
     role: 'Software Engineer, Technology Development Program',
@@ -16,6 +18,7 @@ export const industryExperiences: Experience[] = [
   },
   {
     id: 'amazon',
+    icon: Network,
     start: '2026-05',
     end: '2026-08',
     company: 'Amazon',
@@ -31,10 +34,11 @@ export const industryExperiences: Experience[] = [
   },
   {
     id: 'capital-one-intern',
+    icon: ShieldCheck,
     start: '2025-06',
     end: '2025-08',
     company: 'Capital One',
-    shortName: 'Capital One internship',
+    shortName: 'my Capital One internship',
     role: 'Software Engineering Intern',
     location: 'Richmond, VA',
     summary: 'Automated transaction validation that cut operating costs by 80%',
@@ -48,6 +52,7 @@ export const industryExperiences: Experience[] = [
   },
   {
     id: 'angi',
+    icon: Search,
     start: '2024-06',
     end: '2024-08',
     company: 'Angi',
@@ -64,6 +69,7 @@ export const industryExperiences: Experience[] = [
   },
   {
     id: 'palapa',
+    icon: Database,
     start: '2023-06',
     end: '2023-08',
     company: 'Palapa',
@@ -82,9 +88,10 @@ export const industryExperiences: Experience[] = [
 export const campusExperiences: Experience[] = [
   {
     id: 'ta-cse-316',
+    icon: Globe,
     start: '2025-01',
     end: '2025-05',
-    company: 'Stony Brook',
+    company: 'Stony Brook University',
     role: 'Teaching Assistant, Software Engineering (CSE 316)',
     summary: 'Supported 160+ students in web development',
     skills: [],
@@ -94,9 +101,10 @@ export const campusExperiences: Experience[] = [
   },
   {
     id: 'ta-cse-220',
+    icon: Cpu,
     start: '2024-01',
     end: '2024-05',
-    company: 'Stony Brook',
+    company: 'Stony Brook University',
     role: 'Teaching Assistant, Systems Fundamentals (CSE 220)',
     summary: 'Supported 160+ students in systems-level programming',
     skills: [],
@@ -106,6 +114,7 @@ export const campusExperiences: Experience[] = [
   },
   {
     id: 'stony-brook-doit',
+    icon: Headset,
     start: '2024-01',
     end: '2026-05',
     company: 'Stony Brook DoIT',
@@ -118,6 +127,7 @@ export const campusExperiences: Experience[] = [
   },
   {
     id: 'overclock-robotics',
+    icon: Bot,
     start: '2019-09',
     end: '2022-05',
     company: 'Overclock Robotics',

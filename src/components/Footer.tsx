@@ -5,7 +5,7 @@ const links = [
   { name: 'GitHub', href: GITHUB_URL },
   { name: 'Instagram', href: INSTAGRAM_URL },
   { name: 'Resume', href: RESUME_URL },
-  { name: 'Source code for this site', href: SOURCE_URL },
+  { name: 'Source code', href: SOURCE_URL },
 ];
 
 const lastUpdated = new Date(__BUILD_TIME__).toLocaleDateString('en-US', {
@@ -18,7 +18,11 @@ const lastUpdated = new Date(__BUILD_TIME__).toLocaleDateString('en-US', {
 const Footer = () => {
   return (
     <footer className="border-t border-line text-muted">
-      <div className="mx-auto flex max-w-content flex-wrap items-baseline justify-between gap-x-12 gap-y-4 px-6 py-8">
+      <div className="mx-auto flex max-w-content flex-wrap items-end justify-between gap-x-12 gap-y-6 px-6 py-10">
+        <div>
+          <p className="text-lg font-semibold text-ink">Zhenbin Lin</p>
+          <p>Last updated {lastUpdated}</p>
+        </div>
         <ul className="flex flex-wrap gap-x-7 gap-y-3">
           {links.map(({ name, href }) => (
             <li key={name}>
@@ -33,7 +37,6 @@ const Footer = () => {
             </li>
           ))}
         </ul>
-        <p>Last updated {lastUpdated}</p>
       </div>
     </footer>
   );

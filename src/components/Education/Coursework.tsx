@@ -7,7 +7,7 @@ interface CourseworkProps {
 
 const Coursework = ({ school, courses }: CourseworkProps) => {
   return (
-    <details className="disclosure mt-4">
+    <details className="disclosure mt-6">
       <summary className="py-2 font-medium text-navy">{school} coursework</summary>
       <div className="grid gap-x-12 gap-y-8 pb-4 pt-2 md:grid-cols-2">
         {Object.entries(courses)

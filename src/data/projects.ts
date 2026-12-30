@@ -1,5 +1,6 @@
 import loqiPreview from '../assets/images/projects/loqi.webp';
 import type { Project } from '../types';
+import { SOURCE_URL } from './site';
 
 const projects: Project[] = [
   {
@@ -29,6 +30,7 @@ const projects: Project[] = [
   {
     id: 'vra-redistricting',
     title: 'VRA Redistricting Analyzer',
+    shortName: 'the VRA Redistricting Analyzer',
     summary: 'Exploring the impact of dismissing Section 2 of the Voting Rights Act',
     bullets: [
       'Built a CSE416 team project to analyze how dismissing Section 2 of the VRA could affect redistricting outcomes, minority representation, and election fairness across multiple states.',
@@ -51,6 +53,7 @@ const projects: Project[] = [
   {
     id: 'welldone',
     title: 'WellDone Inspection',
+    shortName: 'the WellDone Inspection site',
     summary: 'Client website for an NYC construction inspection company',
     bullets: [
       'Co-built a production website with my sister for my brother-in-law\'s inspection business, from requirements gathering through launch.',
@@ -61,6 +64,19 @@ const projects: Project[] = [
     tech: ['React', 'React Router', 'Tailwind CSS', 'EmailJS'],
     githubUrl: 'https://github.com/Mallow-Lin/Welldone-Inspection-website',
     liveUrl: 'https://welldoneinspection.com/',
+  },
+  {
+    id: 'portfolio',
+    title: 'Portfolio',
+    shortName: 'this site',
+    summary: 'Personal site with design system and scroll-driven UX',
+    bullets: [
+      'Built a React + TypeScript portfolio with reusable layout primitives, themed sections, and accessible interactions.',
+      'Deployed to GitHub Pages with automated build metadata and Open Graph social previews.',
+    ],
+    skills: ['TypeScript', 'React'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    githubUrl: SOURCE_URL,
   },
 ];
 

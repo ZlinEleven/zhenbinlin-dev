@@ -1,67 +1,74 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RESUME_URL, sections } from '../data/site';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { Button } from './ui';
 
 const sectionIds = sections.map((section) => section.id);
 
-const linkClass =
-  'flex h-full items-center text-muted transition-colors hover:text-navy aria-[current]:font-medium aria-[current]:text-navy';
-
 const Navbar = () => {
   const activeId = useActiveSection(sectionIds);
-  const [scrolledPastName, setScrolledPastName] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const [underline, setUnderline] = useState<{ left: number; width: number } | null>(null);
 
+  // Slides the underline to the current section's link.
   useEffect(() => {
-    const name = document.getElementById('page-title');
-    if (!name) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setScrolledPastName(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-    );
-    observer.observe(name);
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const link = nav.querySelector<HTMLElement>('[aria-current]');
+      setUnderline(link?.offsetWidth ? { left: link.offsetLeft, width: link.offsetWidth } : null);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
     return () => observer.disconnect();
-  }, []);
+  }, [activeId]);
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-white">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-3 focus:z-10 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-14 max-w-content items-center justify-between px-6">
-        {/* Takes over from the big name once that has scrolled away. */}
-        <a
-          href="#top"
-          className={`font-semibold transition-[opacity,visibility] duration-200 max-sm:hidden ${
-            scrolledPastName ? '' : 'invisible opacity-0'
-          }`}
-        >
+      <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-6 px-6">
+        <a href="#about" className="whitespace-nowrap text-lg font-semibold max-lg:hidden">
           Zhenbin Lin
         </a>
-        <nav
-          aria-label="Sections"
-          className="flex h-full gap-7 max-sm:w-full max-sm:justify-between max-sm:gap-2 max-[379px]:text-sm"
-        >
-          {sections.map(({ id, name }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={linkClass}
-              aria-current={activeId === id ? 'true' : undefined}
-            >
-              {name}
-            </a>
-          ))}
-          <a
+        <div className="flex h-full items-center gap-7 max-lg:w-full">
+          <nav
+            ref={navRef}
+            aria-label="Sections"
+            className="relative flex h-full gap-7 max-lg:grow max-lg:justify-between max-lg:gap-2 max-sm:text-[0.9375rem] max-[379px]:text-sm max-[339px]:gap-1 max-[339px]:text-[0.8125rem]"
+          >
+            {sections.map(({ id, name }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={`nav-link ${id === 'about' ? 'max-md:hidden' : ''}`}
+                aria-current={activeId === id ? 'true' : undefined}
+              >
+                {name}
+              </a>
+            ))}
+            {underline && (
+              <span
+                className="nav-underline"
+                style={{ transform: `translateX(${underline.left}px)`, width: underline.width }}
+              />
+            )}
+          </nav>
+          <Button
+            variant="secondary"
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${linkClass} max-sm:hidden`}
+            className="!py-1.5 max-md:hidden"
           >
             Resume
-          </a>
-        </nav>
+          </Button>
+        </div>
       </div>
     </header>
   );

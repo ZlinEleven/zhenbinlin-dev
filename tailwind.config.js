@@ -7,6 +7,8 @@ export default {
         ink: '#15181F',
         muted: '#596074',
         line: '#DFE3EC',
+        /** Pale section background. */
+        ground: '#F4F6FB',
         // The only accent. Reserved for things you can act on, or that respond to you.
         navy: {
           DEFAULT: '#1C2F70',
@@ -23,7 +25,7 @@ export default {
         sans: ['"Schibsted Grotesk Variable"', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
-        content: '72rem',
+        content: '70rem',
         prose: '42rem',
       },
     },

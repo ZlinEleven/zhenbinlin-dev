@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { EMAIL, LINKEDIN_URL } from '../data/site';
+import { EMAIL } from '../data/site';
 import { Section } from './layout';
 import { Button } from './ui';
 
@@ -45,19 +45,17 @@ const Contact = () => {
   };
 
   return (
-    <Section id="contact" title="Contact">
+    <Section
+      id="contact"
+      title="Contact"
+      subtitle="Open to collaborations and conversations about software engineering."
+      tinted
+    >
       <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         <div>
-          <p className="max-w-prose">
-            I’m always happy to talk about software engineering, internships, or a project you’re
-            working on. Email is the quickest way to reach me, and I’m on{' '}
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-link">
-              LinkedIn
-            </a>{' '}
-            too.
-          </p>
-          <p className="mt-6">
-            <a href={`mailto:${EMAIL}`} className="text-link break-words text-xl">
+          <p>Email is the quickest way to reach me.</p>
+          <p className="mt-3">
+            <a href={`mailto:${EMAIL}`} className="text-link break-words text-2xl font-medium">
               {EMAIL}
             </a>
           </p>

@@ -23,15 +23,8 @@ export const skills = [
 
 export type Skill = (typeof skills)[number];
 
-export const otherSkills = [
-  'SQL',
-  'PostgreSQL',
-  'JavaScript',
-  'C',
-  'C++',
-  'Go',
-  'Kotlin',
-  'Bash',
-  'FastAPI',
-  'AWS CDK',
-];
+/** Listed without a "where I've used it" answer. */
+export const otherSkills = {
+  production: ['SQL', 'PostgreSQL', 'Git'],
+  familiar: ['JavaScript', 'C', 'C++', 'Bash', 'Kotlin', 'Golang', 'FastAPI', 'AWS CDK'],
+};
