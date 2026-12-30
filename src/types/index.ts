@@ -1,32 +1,44 @@
-/** 'YYYY-MM'. Ranges are inclusive, so an end of '2026-08' runs through August. */
+import type { Skill } from '../data/skills';
+
+/** 'YYYY-MM' */
 export type YearMonth = `${number}-${number}`;
 
-export type RoleKind = 'industry' | 'degree' | 'campus';
-
-/** One bar on the career timeline, and the anchor it links to further down the page. */
-export interface TimelineEntry {
+export interface Experience {
   id: string;
-  kind: RoleKind;
-  start: YearMonth;
-  /** Leave out for anything still in progress. */
-  end?: YearMonth;
-  chartLabel: string;
-  chartDetail: string;
-}
-
-export interface Experience extends TimelineEntry {
   company: string;
+  /** How the skill picker refers to this role, when the company name alone is ambiguous. */
+  shortName?: string;
   role: string;
   location?: string;
+  start: YearMonth;
+  /** Leave out for a current role. */
+  end?: YearMonth;
+  /** The one line people see before opening the row. */
+  summary: string;
   bullets: string[];
+  /** Only skills the bullets back up. */
+  skills: Skill[];
 }
 
-export interface School extends TimelineEntry {
+export interface Project {
+  id: string;
+  title: string;
+  summary: string;
+  bullets: string[];
+  tech: string[];
+  skills: Skill[];
+  image?: string;
+  githubUrl?: string;
+  liveUrl?: string;
+}
+
+export interface School {
   name: string;
   degree: string;
   location: string;
-  logo: string;
-  notes: string[];
+  start: YearMonth;
+  end?: YearMonth;
+  notes: string;
 }
 
 export interface Course {

@@ -1,4 +1,4 @@
-import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, RESUME_URL, SOURCE_URL } from '../../data/site';
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, RESUME_URL, SOURCE_URL } from '../data/site';
 
 const links = [
   { name: 'LinkedIn', href: LINKEDIN_URL },
@@ -17,8 +17,8 @@ const lastUpdated = new Date(__BUILD_TIME__).toLocaleDateString('en-US', {
 
 const Footer = () => {
   return (
-    <footer className="bg-pine-deep text-pine-tint">
-      <div className="mx-auto flex max-w-content flex-wrap items-baseline justify-between gap-x-12 gap-y-4 px-6 py-10">
+    <footer className="border-t border-line text-muted">
+      <div className="mx-auto flex max-w-content flex-wrap items-baseline justify-between gap-x-12 gap-y-4 px-6 py-8">
         <ul className="flex flex-wrap gap-x-7 gap-y-3">
           {links.map(({ name, href }) => (
             <li key={name}>
@@ -26,7 +26,7 @@ const Footer = () => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-pine-tint/40 underline-offset-4 hover:text-white hover:decoration-white"
+                className="transition-colors hover:text-navy hover:underline"
               >
                 {name}
               </a>

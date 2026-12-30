@@ -1,17 +1,14 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'light' | 'outline';
+type ButtonVariant = 'primary' | 'secondary';
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-pine text-white hover:bg-pine-deep',
-  secondary: 'border border-pine text-pine hover:bg-background',
-  // For use on the pine background.
-  light: 'bg-white text-pine hover:bg-background',
-  outline: 'border border-pine-tint/60 text-white hover:border-white hover:bg-white/10',
+  primary: 'bg-navy text-white hover:bg-navy-deep',
+  secondary: 'border border-navy/40 text-navy hover:border-navy hover:bg-navy-tint',
 };
 
 const baseStyles =
-  'inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-medium transition-colors disabled:pointer-events-none disabled:opacity-50';
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;

@@ -4,28 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#EEF4F0',
-        surface: '#FFFFFF',
-        foreground: '#13271F',
-        muted: '#4C6158',
-        border: '#D5DFD9',
-        accent: '#0F4636',
-        pine: {
-          DEFAULT: '#0F4636',
-          deep: '#0A3327',
-          tint: '#BCD3C8',
-          ink: '#06201A',
+        ink: '#15181F',
+        muted: '#596074',
+        line: '#DFE3EC',
+        // The only accent. Reserved for things you can act on, or that respond to you.
+        navy: {
+          DEFAULT: '#1C2F70',
+          deep: '#12204F',
+          tint: '#EEF1F9',
         },
-        // Career timeline categories. Checked together for colour-blind separation on pine.
-        industry: '#CB9000',
-        degree: '#4F97E6',
-        campus: '#D9628F',
+        // Only LifeCarousel uses these names. It isn't on the page at the moment.
+        surface: '#FFFFFF',
+        foreground: '#15181F',
+        border: '#DFE3EC',
+        accent: '#1C2F70',
       },
       fontFamily: {
-        sans: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Schibsted Grotesk Variable"', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
-        content: '78rem',
+        content: '72rem',
         prose: '42rem',
       },
     },

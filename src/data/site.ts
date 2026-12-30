@@ -11,7 +11,6 @@ export const SOURCE_URL = 'https://github.com/ZlinEleven/zhenbinlin-dev';
 export const sections = [
   { id: 'experience', name: 'Experience' },
   { id: 'projects', name: 'Projects' },
-  { id: 'skills', name: 'Skills' },
   { id: 'education', name: 'Education' },
   { id: 'contact', name: 'Contact' },
 ] as const;

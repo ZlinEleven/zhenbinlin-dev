@@ -46,22 +46,22 @@ const Contact = () => {
 
   return (
     <Section id="contact" title="Contact">
-      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-2">
+      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         <div>
-          <p className="max-w-prose text-lg leading-relaxed">
-            I’m always happy to talk about data infrastructure, internships, or a project you’re
+          <p className="max-w-prose">
+            I’m always happy to talk about software engineering, internships, or a project you’re
             working on. Email is the quickest way to reach me, and I’m on{' '}
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-link">
               LinkedIn
             </a>{' '}
             too.
           </p>
-          <p className="mt-8">
-            <a href={`mailto:${EMAIL}`} className="text-link break-words text-xl font-semibold sm:text-2xl">
+          <p className="mt-6">
+            <a href={`mailto:${EMAIL}`} className="text-link break-words text-xl">
               {EMAIL}
             </a>
           </p>
-          <Button variant="secondary" className="mt-5" onClick={handleCopyEmail}>
+          <Button variant="secondary" className="mt-4" onClick={handleCopyEmail}>
             {copied ? 'Email copied' : 'Copy email'}
           </Button>
           <span className="sr-only" aria-live="polite">

@@ -6,21 +6,22 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
   }
 
   body {
-    @apply bg-surface font-sans text-foreground antialiased;
-    line-height: 1.6;
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
   ::selection {
-    @apply bg-industry text-pine-deep;
+    @apply bg-navy text-white;
   }
 
   :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-    border-radius: 2px;
+    @apply outline outline-2 outline-offset-2 outline-navy;
+    border-radius: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -30,70 +31,226 @@
 
     *,
     ::before,
-    ::after {
+    ::after,
+    ::details-content {
       animation: none !important;
       transition: none !important;
     }
   }
 }
 
-/* Mona Sans has a width axis: wide for titles, normal for text, narrow for chart labels. */
 @layer components {
-  .section-title {
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-    font-stretch: 115%;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .subsection-title {
-    @apply text-xl font-semibold;
-    font-stretch: 110%;
-  }
-
-  .entry-title {
-    font-size: 1.625rem;
-    font-stretch: 110%;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
+  /* One grid for the whole page: portrait and section titles left, content right. */
+  .page-grid {
+    @apply grid gap-x-12 gap-y-7 lg:grid-cols-[10rem_minmax(0,1fr)];
   }
 
   .text-link {
-    @apply font-medium text-pine underline underline-offset-4;
-    text-decoration-color: theme('colors.pine.DEFAULT / 35%');
-    text-decoration-thickness: 1.5px;
+    @apply text-navy underline underline-offset-4;
+    text-decoration-color: theme('colors.navy.DEFAULT / 35%');
+    transition: text-decoration-color 0.15s;
   }
 
   .text-link:hover {
     text-decoration-color: currentColor;
   }
 
-  .nav-links {
-    font-stretch: 92%;
-  }
-
   .bullets {
-    @apply max-w-prose list-disc space-y-2 pl-5 marker:text-muted;
+    @apply max-w-prose list-disc space-y-1.5 pl-5 marker:text-muted;
   }
 
-  .entry-list > * + * {
-    @apply border-t border-border;
+  .field-label {
+    @apply mb-1.5 block font-medium;
   }
 
-  /* Arriving from the timeline marks the entry you picked. */
-  .entry {
-    @apply scroll-mt-14;
+  .field {
+    @apply w-full rounded-lg border border-muted/50 bg-white px-3.5 py-2;
   }
 
-  .entry:target {
-    background: linear-gradient(theme('colors.industry / 16%') 0 0) no-repeat;
-    box-shadow: -1rem 0 0 theme('colors.industry / 16%'), 1rem 0 0 theme('colors.industry / 16%');
+  .field:focus {
+    @apply border-navy outline-none ring-2 ring-navy/20;
+  }
+
+  .skill {
+    @apply rounded-md border border-line px-2.5 py-1 transition-colors duration-100;
+  }
+
+  .skill[data-active] {
+    @apply border-navy text-navy;
+  }
+
+  .skill[aria-pressed='true'] {
+    @apply border-navy bg-navy text-white;
+  }
+}
+
+/* Role rows. The side padding lets the highlight extend past the text without shifting it. */
+@layer components {
+  .role-list {
+    --inset: 0.75rem;
+    position: relative;
+    margin-inline: calc(var(--inset) * -1);
+  }
+
+  /* Lines the first row's text up with the section title beside it. */
+  .role-list:first-child {
+    margin-top: -0.375rem;
+  }
+
+  .role {
+    @apply scroll-mt-20;
+    position: relative;
+  }
+
+  .role > summary,
+  .role-static {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1rem;
+    padding: 0.75rem var(--inset);
+    border-radius: 8px;
+  }
+
+  .role > summary {
+    padding-right: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.15s;
+  }
+
+  .role > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Rows and columns are explicit because the dates come last in the markup but sit on the first line. */
+  .role-company {
+    @apply font-semibold;
+    grid-column: 1;
+    grid-row: 1;
+    transition: color 0.15s;
+  }
+
+  .role-dates {
+    @apply text-right text-muted min-[360px]:whitespace-nowrap;
+    grid-column: -2;
+    grid-row: 1;
+  }
+
+  .role-main {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    transition: color 0.15s;
+  }
+
+  .role-body {
+    @apply space-y-3 pb-6 pt-1;
+    padding-inline: var(--inset);
+  }
+
+  @media (min-width: 768px) {
+    .role > summary,
+    .role-static {
+      grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+      gap: 0 1.5rem;
+    }
+
+    .role-main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .role-body {
+      padding-left: calc(var(--inset) + 10rem);
+    }
+  }
+
+  /* A plus that becomes a minus. */
+  .role > summary::before,
+  .role > summary::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    right: 0.875rem;
+    width: 0.75rem;
+    height: 2px;
+    background: theme('colors.muted');
+    transition: transform 0.2s;
+  }
+
+  .role:not([open]) > summary::after {
+    transform: rotate(90deg);
+  }
+
+  .role > summary:hover::before,
+  .role > summary:hover::after {
+    background: theme('colors.navy.DEFAULT');
+  }
+
+  @media (max-width: 767.98px) {
+    .role-list > .role + .role {
+      @apply border-t border-line;
+    }
+
+    .role > summary:active {
+      @apply bg-navy-tint;
+    }
+  }
+
+  /* Browsers without ::details-content simply open the row at once. */
+  .role::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.2s ease-out, content-visibility 0.2s allow-discrete;
+  }
+
+  .role[open]::details-content {
+    height: auto;
+  }
+
+  .role-glide {
+    @apply rounded-lg bg-navy-tint;
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .role-glide[data-visible] {
+    opacity: 1;
+  }
+
+  .role-glide[data-sliding] {
+    transition: opacity 0.15s, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.18s;
+  }
+
+  /* While a skill is active, matches turn navy and the rest step back. */
+  .role[data-match='true'] > summary {
+    background: theme('colors.navy.tint');
+  }
+
+  .role[data-match='true'] .role-company,
+  .project[data-match='true'] .project-title {
+    color: theme('colors.navy.DEFAULT');
+  }
+
+  .role[data-match='false'] :is(.role-company, .role-main),
+  .project[data-match='false'] .project-title {
+    color: theme('colors.muted');
+  }
+}
+
+@layer components {
+  .project {
+    @apply scroll-mt-20;
+  }
+
+  .project-title {
+    @apply text-xl font-semibold;
+    transition: color 0.15s;
   }
 
   .disclosure > summary {
-    @apply flex cursor-pointer list-none items-baseline gap-4;
+    @apply flex cursor-pointer list-none items-baseline gap-3;
   }
 
   .disclosure > summary::-webkit-details-marker {
@@ -102,295 +259,17 @@
 
   .disclosure > summary::before {
     content: '';
-    width: 0.45em;
-    height: 0.45em;
+    width: 0.4em;
+    height: 0.4em;
     flex: none;
     align-self: center;
     border: solid currentColor;
-    border-width: 0 2px 2px 0;
+    border-width: 0 1.5px 1.5px 0;
     transform: rotate(-45deg);
     transition: transform 0.15s ease-out;
   }
 
   .disclosure[open] > summary::before {
     transform: rotate(45deg);
-  }
-
-  .field-label {
-    @apply mb-1.5 block font-medium;
-  }
-
-  .field {
-    @apply w-full rounded-lg border border-muted/60 bg-surface px-4 py-2.5;
-  }
-
-  .field:focus {
-    @apply border-pine outline-none ring-2 ring-pine/25;
-  }
-}
-
-/* Hero: the name sits in the space the timeline's staircase leaves empty. */
-@layer components {
-  .hero {
-    display: grid;
-    gap: 3rem;
-  }
-
-  .hero-name {
-    font-size: clamp(2.75rem, 1rem + 7.6vw, 5.5rem);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 0.95;
-  }
-
-  @media (min-width: 1100px) {
-    .hero {
-      gap: 0;
-    }
-
-    .hero > * {
-      grid-area: 1 / 1;
-    }
-
-    .hero-intro {
-      z-index: 1;
-      max-width: 40rem;
-      align-self: start;
-      justify-self: start;
-    }
-
-    .hero-name {
-      font-size: clamp(4.25rem, 6.1vw, 5.5rem);
-    }
-  }
-}
-
-@layer components {
-  .trace {
-    --row: 2.25rem;
-    --bar: 1.375rem;
-    font-size: clamp(0.8125rem, 0.625rem + 0.8vw, 0.9375rem);
-    font-stretch: 85%;
-    line-height: 1.25;
-  }
-
-  @media (min-width: 1100px) {
-    .trace {
-      --row: 2.875rem;
-      --bar: 1.5rem;
-      font-size: 1rem;
-    }
-  }
-
-  .trace-plot {
-    position: relative;
-  }
-
-  .trace-gridline,
-  .trace-now {
-    position: absolute;
-    bottom: 0;
-    width: 1px;
-  }
-
-  .trace-gridline {
-    top: calc(var(--from) * var(--row));
-    background: theme('colors.pine.tint / 22%');
-  }
-
-  .trace-now {
-    top: 0;
-    right: 0;
-    width: 2px;
-    background: #fff;
-  }
-
-  .trace-row {
-    position: relative;
-    height: var(--row);
-  }
-
-  .trace-span {
-    position: absolute;
-    inset-block: 0;
-    display: flex;
-    align-items: center;
-  }
-
-  .trace-span:focus-visible {
-    outline: none;
-  }
-
-  .trace-bar {
-    position: absolute;
-    inset-inline: 0;
-    height: var(--bar);
-    border-radius: 4px;
-    transform-origin: left;
-    animation: trace-grow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay) backwards;
-  }
-
-  /* Still running: square end, flush with the "Now" line. */
-  .trace-span[data-ongoing] .trace-bar {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-
-  .trace-span-industry .trace-bar,
-  .trace-swatch-industry {
-    background: theme('colors.industry');
-  }
-
-  .trace-span-degree .trace-bar,
-  .trace-swatch-degree {
-    background: theme('colors.degree');
-  }
-
-  .trace-span-campus .trace-bar,
-  .trace-swatch-campus {
-    background: theme('colors.campus');
-  }
-
-  .trace-span:hover .trace-bar,
-  .trace-span:focus-visible .trace-bar {
-    box-shadow: 0 0 0 2px theme('colors.pine.DEFAULT'), 0 0 0 4px #fff;
-  }
-
-  /* The pine background keeps gridlines from running through the text. */
-  .trace-label {
-    position: absolute;
-    white-space: nowrap;
-    background: theme('colors.pine.DEFAULT');
-    color: theme('colors.pine.tint');
-    animation: trace-appear 0.3s ease-out calc(var(--delay) + 0.25s) backwards;
-  }
-
-  .trace-label strong {
-    font-weight: 600;
-    color: #fff;
-  }
-
-  /* Label position comes from data-label-narrow, then data-label once the hero is side by side. */
-  @media (max-width: 1099.98px) {
-    .trace-span[data-label-narrow='left'] .trace-label {
-      right: calc(100% + 0.625rem);
-    }
-
-    .trace-span[data-label-narrow='right'] .trace-label {
-      left: calc(100% + 0.625rem);
-    }
-
-    .trace-span[data-label-narrow='inside'] .trace-label {
-      left: 0.5rem;
-      background: none;
-    }
-
-    .trace-span[data-label-narrow='inside'] :is(.trace-label, strong) {
-      color: theme('colors.pine.ink');
-    }
-  }
-
-  @media (max-width: 639.98px) {
-    .trace-span[data-label-narrow='inside'] .trace-detail {
-      display: none;
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .trace-span[data-label='left'] .trace-label {
-      right: calc(100% + 0.625rem);
-    }
-
-    .trace-span[data-label='right'] .trace-label {
-      left: calc(100% + 0.625rem);
-    }
-
-    .trace-span[data-label='inside'] .trace-label {
-      left: 0.625rem;
-      background: none;
-    }
-
-    .trace-span[data-label='inside'] :is(.trace-label, strong) {
-      color: theme('colors.pine.ink');
-    }
-  }
-
-  .trace-dates {
-    position: absolute;
-    z-index: 2;
-    top: calc(50% + var(--bar) / 2 + 0.375rem);
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    background: #fff;
-    color: theme('colors.foreground');
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .trace-span[data-label-narrow='left'] .trace-dates {
-    right: 0;
-  }
-
-  .trace-span:not([data-label-narrow='left']) .trace-dates {
-    left: 0;
-  }
-
-  .trace-span:hover .trace-dates,
-  .trace-span:focus-visible .trace-dates {
-    opacity: 1;
-  }
-
-  .trace-axis {
-    position: relative;
-    height: 1.75rem;
-    border-top: 1px solid theme('colors.pine.tint / 45%');
-    color: theme('colors.pine.tint');
-  }
-
-  .trace-axis > span {
-    position: absolute;
-    top: 0.375rem;
-    transform: translateX(-50%);
-  }
-
-  .trace-axis > .trace-axis-now {
-    right: 0;
-    transform: none;
-    font-weight: 600;
-    color: #fff;
-  }
-
-  .trace-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem 1.5rem;
-    margin-top: 0.75rem;
-    color: theme('colors.pine.tint');
-  }
-
-  .trace-legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .trace-swatch {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 3px;
-  }
-
-  @keyframes trace-grow {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
-  @keyframes trace-appear {
-    from {
-      opacity: 0;
-    }
   }
 }

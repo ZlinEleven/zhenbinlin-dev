@@ -1,48 +1,37 @@
-export interface SkillGroup {
-  title: string;
-  /** Used at work or in a deployed project. */
-  shipped: string[];
-  /** Used in coursework, labs, and personal builds. */
-  familiar: string[];
-}
+/** Skills in the picker. Each one must be tagged on at least one role or project. */
+export const skills = [
+  'Python',
+  'Java',
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Node.js',
+  'Spring Boot',
+  'GraphQL',
+  'AWS',
+  'SageMaker',
+  'Ray',
+  'GCP',
+  'Firebase',
+  'Docker',
+  'Kubernetes',
+  'Jenkins',
+  'MongoDB',
+  'Redis',
+  'Jest',
+] as const;
 
-const skillGroups: SkillGroup[] = [
-  {
-    title: 'Languages',
-    shipped: ['Python', 'Java', 'TypeScript', 'SQL'],
-    familiar: ['JavaScript', 'C', 'C++', 'Bash', 'Kotlin', 'Golang'],
-  },
-  {
-    title: 'Frameworks and databases',
-    shipped: [
-      'Spring Boot',
-      'Node.js',
-      'React',
-      'Next.js',
-      'GraphQL',
-      'Ray',
-      'PostgreSQL',
-      'MongoDB',
-      'Redis',
-    ],
-    familiar: ['FastAPI'],
-  },
-  {
-    title: 'Infrastructure and tools',
-    shipped: [
-      'AWS',
-      'SageMaker',
-      'GCP',
-      'Firebase',
-      'Docker',
-      'Kubernetes',
-      'Jenkins',
-      'Jest',
-      'JUnit',
-      'Git',
-    ],
-    familiar: ['AWS CDK'],
-  },
+export type Skill = (typeof skills)[number];
+
+export const otherSkills = [
+  'SQL',
+  'PostgreSQL',
+  'JavaScript',
+  'C',
+  'C++',
+  'Go',
+  'Kotlin',
+  'Bash',
+  'FastAPI',
+  'AWS CDK',
 ];
-
-export default skillGroups;

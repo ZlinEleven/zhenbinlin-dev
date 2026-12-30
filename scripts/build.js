@@ -29,8 +29,8 @@ if (!html.includes(placeholder)) {
 }
 
 const assets = await fs.readdir(path.join(dist, 'assets'));
-const font = assets.find((name) => /^mona-sans-latin-wdth-normal.*\.woff2$/.test(name));
-if (!font) throw new Error('Could not find the Mona Sans file to preload');
+const font = assets.find((name) => /^schibsted-grotesk-latin-wght-normal.*\.woff2$/.test(name));
+if (!font) throw new Error('Could not find the font file to preload');
 const preload = `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`;
 
 // Function replacements, so "$" in the content is never treated as a pattern.

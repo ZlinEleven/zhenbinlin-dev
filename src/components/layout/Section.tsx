@@ -4,19 +4,20 @@ interface SectionProps {
   id: string;
   title: string;
   children: ReactNode;
-  /** Classes for the full-bleed background. */
-  className?: string;
 }
 
-const Section = ({ id, title, children, className = '' }: SectionProps) => {
+/** Title in the left column, content in the right. The title stays in view while you read. */
+const Section = ({ id, title, children }: SectionProps) => {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-14 ${className}`.trim()}>
-      <div className="mx-auto max-w-content px-6 py-20 sm:py-24">
-        <h2 id={`${id}-heading`} className="section-title mb-12">
-          {title}
-        </h2>
-        {children}
-      </div>
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="page-grid scroll-mt-14 border-t border-line py-14"
+    >
+      <h2 id={`${id}-heading`} className="self-start text-2xl font-semibold lg:sticky lg:top-24">
+        {title}
+      </h2>
+      <div className="min-w-0">{children}</div>
     </section>
   );
 };

@@ -7,8 +7,8 @@ interface CourseworkProps {
 
 const Coursework = ({ school, courses }: CourseworkProps) => {
   return (
-    <details className="disclosure mt-10 border-t border-border">
-      <summary className="py-4 font-semibold">{school} coursework</summary>
+    <details className="disclosure mt-4">
+      <summary className="py-2 font-medium text-navy">{school} coursework</summary>
       <div className="grid gap-x-12 gap-y-8 pb-4 pt-2 md:grid-cols-2">
         {Object.entries(courses)
           .reverse()
@@ -18,7 +18,7 @@ const Coursework = ({ school, courses }: CourseworkProps) => {
               {semesterCourses
                 .filter((course) => course.courseNum)
                 .map((course) => (
-                  <details key={course.courseNum} className="disclosure border-b border-border">
+                  <details key={course.courseNum} className="disclosure border-b border-line">
                     <summary className="py-2.5">
                       <span className="flex-1">{course.title}</span>
                       <span className="text-muted">{course.courseNum}</span>

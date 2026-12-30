@@ -19,6 +19,6 @@ React 18, Vite, TypeScript, Tailwind CSS, gh-pages
 
 Everything on the page comes from `src/data`:
 
-- `experiences.ts` and `education.ts` feed both their sections and the timeline at the top. Add an entry with a `start` and `end` month (leave out `end` if it's ongoing) and its bar appears in the right place.
-- `projects.ts`, `skills.ts`, `courses.ts` fill the matching sections.
+- `experiences.ts`, `projects.ts`, `education.ts`, and `courses.ts` fill the matching sections. Leave out `end` for anything ongoing.
+- `skills.ts` lists the skills in the picker. Tag a role or project with a skill (its `skills` field) and the picker finds it.
 - `site.ts` holds the resume link, email, and social links.

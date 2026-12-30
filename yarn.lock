@@ -295,10 +295,10 @@
   resolved "https://registry.yarnpkg.com/@esbuild/win32-x64/-/win32-x64-0.25.12.tgz#9bdad8176be7811ad148d1f8772359041f46c6c5"
   integrity sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA==
 
-"@fontsource-variable/mona-sans@^6.0.2":
+"@fontsource-variable/schibsted-grotesk@^6.0.2":
   version "6.0.2"
-  resolved "https://registry.yarnpkg.com/@fontsource-variable/mona-sans/-/mona-sans-6.0.2.tgz#bc08ee772f4b99fed4a944cc4d7c938bbf2e2aed"
-  integrity sha512-iD+XPh1CySBaxuqArBGPP43kgBZfYVz3vlVSuoff9+98ea6mx9kHQpF846uDFchHHdPiMeKaBBnE67P+gNa0EQ==
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/schibsted-grotesk/-/schibsted-grotesk-6.0.2.tgz#068f953139665a2b86cb6dd4f24115ac4c0387f7"
+  integrity sha512-5KmO9us4Dx7dEb8pBHOodRlphFLa+ga3XvfWsK7JgPV7FzKcnSv3lshrwUg2Oa/p3mSuEo76ik1bVyijwjYuIg==
 
 "@isaacs/cliui@^8.0.2":
   version "8.0.2"

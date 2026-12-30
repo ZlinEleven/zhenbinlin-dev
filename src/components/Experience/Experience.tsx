@@ -1,51 +1,58 @@
+import { useState } from 'react';
 import { campusExperiences, industryExperiences } from '../../data/experiences';
-import { formatRange } from '../../lib/dates';
-import type { Experience as ExperienceEntry } from '../../types';
+import type { Skill } from '../../data/skills';
 import { Section } from '../layout';
+import RoleList from './RoleList';
+import SkillPicker from './SkillPicker';
 
-const Bullets = ({ items }: { items: string[] }) => (
-  <ul className="bullets mt-4">
-    {items.map((item) => (
-      <li key={item}>{item}</li>
-    ))}
-  </ul>
-);
+const allIds = [...industryExperiences, ...campusExperiences].map((entry) => entry.id);
 
-const Role = ({ entry }: { entry: ExperienceEntry }) => (
-  <article id={entry.id} className="entry grid gap-x-8 gap-y-2 py-8 md:grid-cols-[13rem_1fr]">
-    <div className="text-muted">
-      <p>{formatRange(entry.start, entry.end)}</p>
-      {entry.location && <p>{entry.location}</p>}
-    </div>
-    <div>
-      <h3 className="entry-title">{entry.company}</h3>
-      <p className="mt-1 text-lg">{entry.role}</p>
-      <Bullets items={entry.bullets} />
-    </div>
-  </article>
-);
+interface ExperienceProps {
+  activeSkill: Skill | null;
+  onSkillChange: (skill: Skill | null) => void;
+}
 
-const Experience = () => {
+const Experience = ({ activeSkill, onSkillChange }: ExperienceProps) => {
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
+  const allOpen = openIds.size === allIds.length;
+
+  const setOpen = (id: string, open: boolean) =>
+    setOpenIds((current) => {
+      if (current.has(id) === open) return current;
+      const next = new Set(current);
+      if (open) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
   return (
     <Section id="experience" title="Experience">
-      <div className="entry-list">
-        {industryExperiences.map((entry) => (
-          <Role key={entry.id} entry={entry} />
-        ))}
-      </div>
-
-      <h3 className="subsection-title mb-4 mt-16">On campus and on teams</h3>
-      <div className="grid gap-x-12 md:grid-cols-2">
-        {campusExperiences.map((entry) => (
-          <article key={entry.id} id={entry.id} className="entry py-5">
-            <h4 className="font-semibold">{entry.role}</h4>
-            <p className="text-muted">
-              {entry.company}, {formatRange(entry.start, entry.end)}
-            </p>
-            <p className="mt-2 max-w-prose">{entry.bullets.join(' ')}</p>
-          </article>
-        ))}
-      </div>
+      <RoleList
+        roles={industryExperiences}
+        headingLevel="h3"
+        openIds={openIds}
+        onToggle={setOpen}
+        activeSkill={activeSkill}
+      />
+      <SkillPicker
+        activeSkill={activeSkill}
+        onSkillChange={onSkillChange}
+        onPlaceClick={(id) => allIds.includes(id) && setOpen(id, true)}
+      />
+      <h3 className="mb-3 mt-14 font-semibold">On campus and on teams</h3>
+      <RoleList
+        roles={campusExperiences}
+        headingLevel="h4"
+        openIds={openIds}
+        onToggle={setOpen}
+      />
+      <button
+        type="button"
+        className="text-link mt-5"
+        onClick={() => setOpenIds(new Set(allOpen ? [] : allIds))}
+      >
+        {allOpen ? 'Close all roles' : 'Open all roles'}
+      </button>
     </Section>
   );
 };
