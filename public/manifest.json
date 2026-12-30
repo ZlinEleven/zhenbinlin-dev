@@ -1,7 +1,7 @@
 {
   "short_name": "Zhenbin Lin",
-  "name": "Zhenbin Lin — Software Engineer",
-  "description": "Portfolio of Zhenbin Lin. Backend and full-stack software engineer.",
+  "name": "Zhenbin Lin, Software Engineer",
+  "description": "Portfolio of Zhenbin Lin, software engineer.",
   "icons": [
     {
       "src": "favicon-32x32.png",
@@ -21,6 +21,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#FAFAFA",
-  "background_color": "#FAFAFA"
+  "theme_color": "#0F4636",
+  "background_color": "#0F4636"
 }

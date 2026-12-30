@@ -1,58 +1,50 @@
-import { useState } from 'react';
-import { VerticalTimeline } from 'react-vertical-timeline-component';
-import 'react-vertical-timeline-component/style.min.css';
-import { beyondWorkExperiences, primaryExperiences } from '../../data/experiences';
-import { Section, SectionHeading, Collapse } from '../layout';
-import { Button } from '../ui';
-import ExperienceEntries from './ExperienceEntries';
+import { campusExperiences, industryExperiences } from '../../data/experiences';
+import { formatRange } from '../../lib/dates';
+import type { Experience as ExperienceEntry } from '../../types';
+import { Section } from '../layout';
+
+const Bullets = ({ items }: { items: string[] }) => (
+  <ul className="bullets mt-4">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
+
+const Role = ({ entry }: { entry: ExperienceEntry }) => (
+  <article id={entry.id} className="entry grid gap-x-8 gap-y-2 py-8 md:grid-cols-[13rem_1fr]">
+    <div className="text-muted">
+      <p>{formatRange(entry.start, entry.end)}</p>
+      {entry.location && <p>{entry.location}</p>}
+    </div>
+    <div>
+      <h3 className="entry-title">{entry.company}</h3>
+      <p className="mt-1 text-lg">{entry.role}</p>
+      <Bullets items={entry.bullets} />
+    </div>
+  </article>
+);
 
 const Experience = () => {
-  const [showBeyondWork, setShowBeyondWork] = useState(false);
-
   return (
-    <Section id="experience">
-      <SectionHeading
-        eyebrow="Career"
-        title="Experience"
-        subtitle="Production systems at Amazon, Capital One, and Angi."
-      />
-      <VerticalTimeline lineColor="var(--color-border)">
-        {primaryExperiences.map((experience) => (
-          <ExperienceEntries
-            key={`${experience.title}-${experience.date}`}
-            date={experience.date}
-            title={experience.title}
-            role={experience.role}
-            bullets={experience.bullets}
-            icon={experience.icon}
-          />
+    <Section id="experience" title="Experience">
+      <div className="entry-list">
+        {industryExperiences.map((entry) => (
+          <Role key={entry.id} entry={entry} />
         ))}
-      </VerticalTimeline>
+      </div>
 
-      <div className="mt-8 flex flex-col items-center gap-4">
-        <Button variant="ghost" onClick={() => setShowBeyondWork(!showBeyondWork)} className="gap-1.5">
-          {showBeyondWork ? 'Hide beyond work' : 'Show beyond work'}
-          <span
-            className={`transition-transform duration-300 motion-reduce:transition-none ${showBeyondWork ? 'rotate-180' : ''}`}
-            aria-hidden="true"
-          >
-            ▾
-          </span>
-        </Button>
-        <Collapse open={showBeyondWork} className="w-full">
-          <VerticalTimeline lineColor="#E5E5E5" className="w-full">
-            {beyondWorkExperiences.map((experience) => (
-              <ExperienceEntries
-                key={`${experience.title}-${experience.date}`}
-                date={experience.date}
-                title={experience.title}
-                role={experience.role}
-                bullets={experience.bullets}
-                icon={experience.icon}
-              />
-            ))}
-          </VerticalTimeline>
-        </Collapse>
+      <h3 className="subsection-title mb-4 mt-16">On campus and on teams</h3>
+      <div className="grid gap-x-12 md:grid-cols-2">
+        {campusExperiences.map((entry) => (
+          <article key={entry.id} id={entry.id} className="entry py-5">
+            <h4 className="font-semibold">{entry.role}</h4>
+            <p className="text-muted">
+              {entry.company}, {formatRange(entry.start, entry.end)}
+            </p>
+            <p className="mt-2 max-w-prose">{entry.bullets.join(' ')}</p>
+          </article>
+        ))}
       </div>
     </Section>
   );

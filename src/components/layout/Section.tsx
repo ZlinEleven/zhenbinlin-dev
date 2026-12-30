@@ -1,19 +1,22 @@
 import type { ReactNode } from 'react';
-import Reveal from './Reveal';
 
 interface SectionProps {
   id: string;
+  title: string;
   children: ReactNode;
+  /** Classes for the full-bleed background. */
   className?: string;
 }
 
-const Section = ({ id, children, className = '' }: SectionProps) => {
+const Section = ({ id, title, children, className = '' }: SectionProps) => {
   return (
-    <section
-      id={id}
-      className={`scroll-mt-16 max-w-content mx-auto px-6 py-24 ${className}`.trim()}
-    >
-      <Reveal>{children}</Reveal>
+    <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-14 ${className}`.trim()}>
+      <div className="mx-auto max-w-content px-6 py-20 sm:py-24">
+        <h2 id={`${id}-heading`} className="section-title mb-12">
+          {title}
+        </h2>
+        {children}
+      </div>
     </section>
   );
 };

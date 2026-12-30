@@ -4,60 +4,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#FAFAFA',
+        background: '#EEF4F0',
         surface: '#FFFFFF',
-        foreground: '#171717',
-        muted: '#737373',
-        accent: '#2563EB',
-        'accent-hover': '#1D4ED8',
-        border: '#E5E5E5',
-        sbu: {
-          tint: '#FEE2E2',
-          'tint-strong': '#FECACA',
-          border: '#FCA5A5',
-          accent: '#C41E3A',
+        foreground: '#13271F',
+        muted: '#4C6158',
+        border: '#D5DFD9',
+        accent: '#0F4636',
+        pine: {
+          DEFAULT: '#0F4636',
+          deep: '#0A3327',
+          tint: '#BCD3C8',
+          ink: '#06201A',
         },
-        gt: {
-          tint: '#FEF3C7',
-          'tint-strong': '#FDE68A',
-          border: '#FCD34D',
-          gold: '#B3A369',
-          navy: '#003057',
-        },
+        // Career timeline categories. Checked together for colour-blind separation on pine.
+        industry: '#CB9000',
+        degree: '#4F97E6',
+        campus: '#D9628F',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Mona Sans Variable"', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
-        content: '64rem',
-      },
-      keyframes: {
-        'expand-grid': {
-          from: { gridTemplateRows: '0fr' },
-          to: { gridTemplateRows: '1fr' },
-        },
-      },
-      animation: {
-        'expand-grid': 'expand-grid 0.3s ease-out forwards',
+        content: '78rem',
+        prose: '42rem',
       },
     },
   },
   plugins: [],
-  safelist: [
-    'school-card-sbu',
-    'school-card-gt',
-    'coursework-panel-sbu',
-    'coursework-panel-gt',
-    'coursework-placeholder-sbu',
-    'coursework-placeholder-gt',
-    'school-tab-active-sbu',
-    'school-tab-active-gt',
-    'school-tab-inactive-sbu',
-    'school-tab-inactive-gt',
-    'coursework-table-head-sbu',
-    'coursework-table-head-gt',
-    'coursework-semester-sbu',
-    'coursework-semester-gt',
-  ],
 };

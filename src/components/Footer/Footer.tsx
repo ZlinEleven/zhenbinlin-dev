@@ -1,60 +1,39 @@
-import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
-import { ImProfile } from 'react-icons/im';
-import { RESUME_URL } from '../../data/navbarTabs';
-import LastUpdated from './LastUpdated';
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, RESUME_URL, SOURCE_URL } from '../../data/site';
 
-const socialLinks = [
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/zhenbin-lin',
-    icon: FaLinkedin,
-  },
-  {
-    name: 'GitHub',
-    href: 'https://github.com/ZlinEleven',
-    icon: FaGithub,
-  },
-  {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/zlin_eleven/',
-    icon: FaInstagram,
-  },
-  {
-    name: 'Resume',
-    href: RESUME_URL,
-    icon: ImProfile,
-  },
-] as const;
+const links = [
+  { name: 'LinkedIn', href: LINKEDIN_URL },
+  { name: 'GitHub', href: GITHUB_URL },
+  { name: 'Instagram', href: INSTAGRAM_URL },
+  { name: 'Resume', href: RESUME_URL },
+  { name: 'Source code for this site', href: SOURCE_URL },
+];
+
+const lastUpdated = new Date(__BUILD_TIME__).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'America/New_York',
+});
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto flex max-w-content flex-col items-center gap-6 px-6 py-10 sm:flex-row sm:justify-between">
-        <div className="text-center sm:text-left">
-          <p className="font-semibold text-foreground">Zhenbin Lin</p>
-          <p className="mt-1 text-sm text-muted">
-            SDE Intern @ Amazon · SWE Intern @ Capital One · MS CS @ GT (2026)
-          </p>
-        </div>
-
-        <div className="flex items-center gap-4">
-          {socialLinks.map(({ name, href, icon: Icon }) => (
-            <a
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={name}
-              className="rounded-lg p-2 text-muted transition-[color,transform,background-color] hover:-translate-y-0.5 hover:scale-110 hover:bg-background hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transform-none"
-            >
-              <Icon size={20} />
-            </a>
+    <footer className="bg-pine-deep text-pine-tint">
+      <div className="mx-auto flex max-w-content flex-wrap items-baseline justify-between gap-x-12 gap-y-4 px-6 py-10">
+        <ul className="flex flex-wrap gap-x-7 gap-y-3">
+          {links.map(({ name, href }) => (
+            <li key={name}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-pine-tint/40 underline-offset-4 hover:text-white hover:decoration-white"
+              >
+                {name}
+              </a>
+            </li>
           ))}
-        </div>
-      </div>
-
-      <div className="border-t border-border pb-6">
-        <LastUpdated />
+        </ul>
+        <p>Last updated {lastUpdated}</p>
       </div>
     </footer>
   );

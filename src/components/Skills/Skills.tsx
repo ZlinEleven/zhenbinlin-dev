@@ -1,34 +1,27 @@
+import { Fragment } from 'react';
 import skillGroups from '../../data/skills';
-import { Section, SectionHeading } from '../layout';
-import { Badge } from '../ui';
+import { Section } from '../layout';
 
 const Skills = () => {
   return (
-    <Section id="skills">
-      <SectionHeading
-        eyebrow="Technical"
-        title="Skills"
-        subtitle="Technologies I use in production and side projects."
-      />
-      <div className="grid gap-8 md:grid-cols-2">
+    <Section id="skills" title="Skills">
+      <dl className="grid gap-x-8 md:grid-cols-[13rem_1fr]">
         {skillGroups.map((group) => (
-          <div key={group.title}>
-            <h3 className="font-mono text-sm font-medium uppercase tracking-wider text-accent">
-              {group.title}
-            </h3>
-            {group.subtitle && (
-              <p className="mt-1 text-sm text-muted">{group.subtitle}</p>
-            )}
-            <div className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <Badge key={item} interactive>
-                  {item}
-                </Badge>
-              ))}
-            </div>
-          </div>
+          <Fragment key={group.title}>
+            <dt className="text-muted md:py-3">{group.title}</dt>
+            <dd className="pb-7 text-lg leading-relaxed md:py-3 md:text-xl">
+              <strong className="font-semibold">{group.shipped.join(', ')}</strong>
+              {group.familiar.length > 0 && (
+                <span className="text-muted">, {group.familiar.join(', ')}</span>
+              )}
+            </dd>
+          </Fragment>
         ))}
-      </div>
+      </dl>
+      <p className="mt-6 text-muted md:pl-[15rem]">
+        <strong className="font-semibold text-foreground">Bold</strong> is what I’ve shipped at work
+        or in a deployed project. The rest is from coursework and personal builds.
+      </p>
     </Section>
   );
 };

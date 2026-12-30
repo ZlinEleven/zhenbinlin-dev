@@ -1,10 +1,9 @@
-import loqiPreview from '../assets/images/projects/loqi-preview.png';
+import loqiPreview from '../assets/images/projects/loqi.webp';
 import type { Project } from '../types/project';
 
 const projects: Project[] = [
   {
     title: 'Loqi',
-    featured: true,
     image: loqiPreview,
     hook: 'AI study platform deployed to 180+ students',
     bullets: [
@@ -56,17 +55,6 @@ const projects: Project[] = [
     tech: ['React', 'React Router', 'Tailwind CSS', 'EmailJS'],
     githubUrl: 'https://github.com/Mallow-Lin/Welldone-Inspection-website',
     liveUrl: 'https://welldoneinspection.com/',
-  },
-  {
-    title: 'Portfolio',
-    hook: 'Personal site with design system and scroll-driven UX',
-    bullets: [
-      'Built a React + TypeScript portfolio with reusable layout primitives, themed sections, and accessible interactions.',
-      'Deployed to GitHub Pages with automated build metadata and Open Graph social previews.',
-    ],
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    githubUrl: 'https://github.com/ZlinEleven/zhenbinlin-dev',
-    liveUrl: 'https://www.zhenbinlin.com/',
   },
 ];
 

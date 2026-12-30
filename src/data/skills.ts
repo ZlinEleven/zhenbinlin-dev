@@ -1,48 +1,47 @@
 export interface SkillGroup {
   title: string;
-  subtitle?: string;
-  items: string[];
+  /** Used at work or in a deployed project. */
+  shipped: string[];
+  /** Used in coursework, labs, and personal builds. */
+  familiar: string[];
 }
 
 const skillGroups: SkillGroup[] = [
   {
-    title: 'Production',
-    subtitle: 'Shipped in internships and side projects',
-    items: [
-      'Python',
-      'Java',
-      'TypeScript',
-      'SQL',
+    title: 'Languages',
+    shipped: ['Python', 'Java', 'TypeScript', 'SQL'],
+    familiar: ['JavaScript', 'C', 'C++', 'Bash', 'Kotlin', 'Golang'],
+  },
+  {
+    title: 'Frameworks and databases',
+    shipped: [
       'Spring Boot',
       'Node.js',
       'React',
-      'AWS',
-      'Docker',
-      'Kubernetes',
-      'Redis',
-      'PostgreSQL',
-    ],
-  },
-  {
-    title: 'Also familiar with',
-    subtitle: 'Used in coursework, labs, and personal builds',
-    items: [
-      'JavaScript',
-      'C',
-      'C++',
-      'Bash',
-      'Kotlin',
-      'Golang',
-      'MongoDB',
-      'FastAPI',
       'Next.js',
       'GraphQL',
+      'Ray',
+      'PostgreSQL',
+      'MongoDB',
+      'Redis',
+    ],
+    familiar: ['FastAPI'],
+  },
+  {
+    title: 'Infrastructure and tools',
+    shipped: [
+      'AWS',
+      'SageMaker',
       'GCP',
       'Firebase',
-      'SageMaker',
+      'Docker',
+      'Kubernetes',
+      'Jenkins',
       'Jest',
+      'JUnit',
       'Git',
     ],
+    familiar: ['AWS CDK'],
   },
 ];
 
