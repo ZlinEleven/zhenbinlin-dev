@@ -1,5 +1,15 @@
 import type { CoursesBySemester } from '../types';
 
+export const gtCourses: CoursesBySemester = {
+    "Fall 2026": [
+        {
+            title: "Knowledge-Based AI",
+            courseNum: "CS 7637",
+            grade: "A",
+        },
+    ],
+};
+
 const sbuCourses: CoursesBySemester = {
     "Fall 2022 (Freshman)": [
         {
@@ -117,7 +127,7 @@ const sbuCourses: CoursesBySemester = {
             desc: "This course deals with the impact of computers on us as individuals and on our society.  Rapid changes in computing technology and in our use of that technology have changed the ways we work, play, and interact with other people.  These changes have created a flood of new social, legal and ethical issues that demand critical examination."
         },
         {
-            title: "Compute Graphics",
+            title: "Computer Graphics",
             courseNum: "CSE528",
             grade: "B+",
             desc: "This course emphasizes a hands-on approach to the use of computer graphics. The topics covered include models, picture description, and interaction; c windowing, clipping, panning, and zooming; geometrical transformations in 2D and 3D; algorithms for raster displays (scan-line conversion, polygon fill, polygon clipping, etc.); hidden line and hidden surface removal, shading models; user interaction. The students will implement a substantial graphics application program."
@@ -144,8 +154,6 @@ const sbuCourses: CoursesBySemester = {
         },
     ],
 }
-
-export const gtCourses: CoursesBySemester = {};
 
 export { sbuCourses };
 export default sbuCourses;

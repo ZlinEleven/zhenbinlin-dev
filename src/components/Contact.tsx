@@ -1,165 +1,108 @@
-import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { FaCheck } from 'react-icons/fa';
-import { Section, SectionHeading } from './layout';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { EMAIL } from '../data/site';
+import { Section } from './layout';
 import { Button } from './ui';
 
-const EMAIL = 'zhenblin2004@gmail.com';
 const FORM_ENDPOINT = 'https://getform.io/f/77d35fe9-c101-4db8-8498-a98838ad1e30';
+const COPIED_MESSAGE_MS = 2000;
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
-  const [pulse, setPulse] = useState(false);
   const [formStatus, setFormStatus] = useState<FormStatus>('idle');
-  const resetTimeoutRef = useRef<number>();
-  const formRef = useRef<HTMLFormElement>(null);
+  const copyTimeoutRef = useRef<number>();
 
-  const handleCopyEmail = useCallback(async () => {
+  useEffect(() => () => window.clearTimeout(copyTimeoutRef.current), []);
+
+  const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
-      setPulse(true);
-      window.clearTimeout(resetTimeoutRef.current);
-      resetTimeoutRef.current = window.setTimeout(() => {
-        setCopied(false);
-        setPulse(false);
-      }, 2000);
+      window.clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = window.setTimeout(() => setCopied(false), COPIED_MESSAGE_MS);
     } catch {
       window.location.href = `mailto:${EMAIL}`;
     }
-  }, []);
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
     setFormStatus('loading');
 
     try {
-      const formData = new FormData(event.currentTarget);
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         body: formData,
         headers: { Accept: 'application/json' },
       });
-
-      if (!response.ok) {
-        throw new Error('Form submission failed');
-      }
-
+      if (!response.ok) throw new Error('Form submission failed');
       setFormStatus('success');
-      formRef.current?.reset();
     } catch {
       setFormStatus('error');
     }
   };
 
   return (
-    <Section id="contact" className="border-t border-border bg-surface">
-      <SectionHeading
-        align="center"
-        eyebrow="Get in touch"
-        title="Contact"
-        subtitle="Open to opportunities, collaborations, and conversations about software engineering."
-      />
-
-      <div className="mx-auto max-w-lg">
-        <p className="mb-8 text-center text-muted">
-          Email me at{' '}
-          <a
-            href={`mailto:${EMAIL}`}
-            className="font-medium text-accent hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {EMAIL}
-          </a>{' '}
-          or send a message below.
-        </p>
-
-        <div className="mb-8 flex justify-center">
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className={`inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-[color,transform,box-shadow,border-color] hover:border-accent/40 hover:bg-accent/5 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] motion-reduce:transform-none ${pulse ? 'animate-copy-pulse border-accent/40' : ''}`}
-          >
-            {copied ? (
-              <>
-                <FaCheck size={14} className="text-accent" aria-hidden="true" />
-                Copied!
-              </>
-            ) : (
-              'Copy email'
-            )}
-          </button>
+    <Section
+      id="contact"
+      title="Contact"
+      subtitle="Open to collaborations and conversations about software engineering."
+      tinted
+    >
+      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <div>
+          <p>Email is the quickest way to reach me.</p>
+          <p className="mt-3">
+            <a href={`mailto:${EMAIL}`} className="text-link break-words text-2xl font-medium">
+              {EMAIL}
+            </a>
+          </p>
+          <Button variant="secondary" className="mt-4" onClick={handleCopyEmail}>
+            {copied ? 'Email copied' : 'Copy email'}
+          </Button>
           <span className="sr-only" aria-live="polite">
             {copied ? 'Email copied to clipboard' : ''}
           </span>
         </div>
 
         {formStatus === 'success' ? (
-          <div
-            className="rounded-xl border border-border bg-background px-6 py-8 text-center"
-            role="status"
-          >
-            <p className="font-medium text-foreground">Message sent!</p>
-            <p className="mt-2 text-sm text-muted">
-              Thanks for reaching out — I&apos;ll reply within 48 hours.
-            </p>
-            <Button
-              type="button"
-              variant="secondary"
-              className="mt-6"
-              onClick={() => setFormStatus('idle')}
-            >
+          <div role="status">
+            <p className="text-xl font-semibold">Message sent</p>
+            <p className="mt-2 text-muted">Thanks for reaching out. I’ll reply within 48 hours.</p>
+            <Button variant="secondary" className="mt-6" onClick={() => setFormStatus('idle')}>
               Send another message
             </Button>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-foreground">
+              <label htmlFor="name" className="field-label">
                 Name
               </label>
-              <input
-                id="name"
-                className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-                type="text"
-                name="name"
-                autoComplete="name"
-                required
-              />
+              <input id="name" className="field" type="text" name="name" autoComplete="name" required />
             </div>
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-foreground">
+              <label htmlFor="email" className="field-label">
                 Email
               </label>
-              <input
-                id="email"
-                className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-                type="email"
-                name="email"
-                autoComplete="email"
-                required
-              />
+              <input id="email" className="field" type="email" name="email" autoComplete="email" required />
             </div>
-            <div>
-              <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-foreground">
+            <div className="sm:col-span-2">
+              <label htmlFor="message" className="field-label">
                 Message
               </label>
-              <textarea
-                id="message"
-                className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-                rows={5}
-                name="message"
-                required
-              />
+              <textarea id="message" className="field" rows={5} name="message" required />
             </div>
 
             {formStatus === 'error' && (
-              <p className="text-center text-sm text-red-600" role="alert">
-                Something went wrong. Please try again or email me directly.
+              <p className="text-red-700 sm:col-span-2" role="alert">
+                Your message didn’t send. Try again, or email me directly at {EMAIL}.
               </p>
             )}
 
-            <Button type="submit" className="self-center" disabled={formStatus === 'loading'}>
+            <Button type="submit" className="justify-self-start" disabled={formStatus === 'loading'}>
               {formStatus === 'loading' ? 'Sending…' : 'Send message'}
             </Button>
           </form>

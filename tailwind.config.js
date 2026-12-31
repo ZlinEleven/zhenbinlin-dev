@@ -4,60 +4,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#FAFAFA',
+        ink: '#15181F',
+        muted: '#596074',
+        line: '#DFE3EC',
+        /** Pale section background. */
+        ground: '#F4F6FB',
+        // The only accent. Reserved for things you can act on, or that respond to you.
+        navy: {
+          DEFAULT: '#1C2F70',
+          deep: '#12204F',
+          tint: '#EEF1F9',
+        },
+        // Only LifeCarousel uses these names. It isn't on the page at the moment.
         surface: '#FFFFFF',
-        foreground: '#171717',
-        muted: '#737373',
-        accent: '#2563EB',
-        'accent-hover': '#1D4ED8',
-        border: '#E5E5E5',
-        sbu: {
-          tint: '#FEE2E2',
-          'tint-strong': '#FECACA',
-          border: '#FCA5A5',
-          accent: '#C41E3A',
-        },
-        gt: {
-          tint: '#FEF3C7',
-          'tint-strong': '#FDE68A',
-          border: '#FCD34D',
-          gold: '#B3A369',
-          navy: '#003057',
-        },
+        foreground: '#15181F',
+        border: '#DFE3EC',
+        accent: '#1C2F70',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Schibsted Grotesk Variable"', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
-        content: '64rem',
-      },
-      keyframes: {
-        'expand-grid': {
-          from: { gridTemplateRows: '0fr' },
-          to: { gridTemplateRows: '1fr' },
-        },
-      },
-      animation: {
-        'expand-grid': 'expand-grid 0.3s ease-out forwards',
+        content: '70rem',
+        prose: '42rem',
       },
     },
   },
   plugins: [],
-  safelist: [
-    'school-card-sbu',
-    'school-card-gt',
-    'coursework-panel-sbu',
-    'coursework-panel-gt',
-    'coursework-placeholder-sbu',
-    'coursework-placeholder-gt',
-    'school-tab-active-sbu',
-    'school-tab-active-gt',
-    'school-tab-inactive-sbu',
-    'school-tab-inactive-gt',
-    'coursework-table-head-sbu',
-    'coursework-table-head-gt',
-    'coursework-semester-sbu',
-    'coursework-semester-gt',
-  ],
 };

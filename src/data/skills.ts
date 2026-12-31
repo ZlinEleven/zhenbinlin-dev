@@ -1,49 +1,30 @@
-export interface SkillGroup {
-  title: string;
-  subtitle?: string;
-  items: string[];
-}
+/** Skills in the picker. Each one must be tagged on at least one role or project. */
+export const skills = [
+  'Python',
+  'Java',
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Node.js',
+  'Spring Boot',
+  'GraphQL',
+  'AWS',
+  'SageMaker',
+  'Ray',
+  'GCP',
+  'Firebase',
+  'Docker',
+  'Kubernetes',
+  'Terraform',
+  'Jenkins',
+  'MongoDB',
+  'Redis',
+] as const;
 
-const skillGroups: SkillGroup[] = [
-  {
-    title: 'Production',
-    subtitle: 'Shipped in internships and side projects',
-    items: [
-      'Python',
-      'Java',
-      'TypeScript',
-      'SQL',
-      'Spring Boot',
-      'Node.js',
-      'React',
-      'AWS',
-      'Docker',
-      'Kubernetes',
-      'Redis',
-      'PostgreSQL',
-    ],
-  },
-  {
-    title: 'Also familiar with',
-    subtitle: 'Used in coursework, labs, and personal builds',
-    items: [
-      'JavaScript',
-      'C',
-      'C++',
-      'Bash',
-      'Kotlin',
-      'Golang',
-      'MongoDB',
-      'FastAPI',
-      'Next.js',
-      'GraphQL',
-      'GCP',
-      'Firebase',
-      'SageMaker',
-      'Jest',
-      'Git',
-    ],
-  },
-];
+export type Skill = (typeof skills)[number];
 
-export default skillGroups;
+/** Listed without a "where I've used it" answer. */
+export const otherSkills = {
+  production: ['SQL', 'PostgreSQL', 'Snowflake', 'AWS CDK', 'OpenTelemetry', 'Git'],
+  familiar: ['JavaScript', 'C', 'C++', 'Bash', 'Kotlin', 'Golang', 'FastAPI', 'Jest'],
+};

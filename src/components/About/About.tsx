@@ -1,86 +1,73 @@
-import avatar from '../../assets/images/formal_profile_picture.jpg';
-import { RESUME_URL } from '../../data/navbarTabs';
-import { Button, ScrollLink } from '../ui';
-import LifeCarousel from './LifeCarousel';
+import portrait from '../../assets/images/portrait.webp';
+import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../../data/site';
+import { Button } from '../ui';
+
+const profiles = [
+  {
+    name: 'GitHub',
+    href: GITHUB_URL,
+    viewBox: '0 0 496 512',
+    path: 'M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z',
+  },
+  {
+    name: 'LinkedIn',
+    href: LINKEDIN_URL,
+    viewBox: '0 0 448 512',
+    path: 'M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z',
+  },
+];
 
 const About = () => {
   return (
-    <section
-      id="about"
-      className="scroll-mt-16 border-b border-border bg-surface"
-    >
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-content flex-col justify-center px-6 py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
-          <div className="order-1">
-            <p
-              className="animate-fade-up mb-3 font-mono text-sm font-medium uppercase tracking-wider text-accent"
-              style={{ animationDelay: '0ms' }}
-            >
-              Hi, my name is
-            </p>
-            <h1
-              className="animate-fade-up text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-              style={{ animationDelay: '100ms' }}
-            >
-              Zhenbin Lin
-            </h1>
-            <p
-              className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
-              style={{ animationDelay: '200ms' }}
-            >
-              I build distributed systems that scale — from SageMaker evaluation pipelines at
-              Amazon to payments microservices at Capital One.
-            </p>
-            <ul
-              className="animate-fade-up mt-4 flex flex-col gap-1 text-sm font-medium text-muted"
-              style={{ animationDelay: '300ms' }}
-            >
-              <li>BS CS @ Stony Brook (Magna Cum Laude)</li>
-              <li>MS CS @ Georgia Tech (Fall 2026)</li>
-              <li>Amazon SDE Intern</li>
-            </ul>
-            <div
-              className="animate-fade-up mt-8 flex flex-wrap gap-3"
-              style={{ animationDelay: '400ms' }}
-            >
-              <Button variant="primary" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-                Download Resume
-              </Button>
-              <ScrollLink to="experience" variant="secondary" showArrow>
-                View Experience
-              </ScrollLink>
-            </div>
+    <section id="about" className="scroll-mt-16">
+      <div className="mx-auto grid min-h-[min(calc(100svh-4rem),44rem)] max-w-content content-center items-center gap-x-16 gap-y-6 px-6 py-8 md:py-14 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div>
+          <p className="text-xl font-medium text-navy">Hi, my name is</p>
+          <h1 className="mt-1 text-[3.25rem] font-bold leading-none tracking-tight sm:text-7xl lg:text-[5.5rem]">
+            Zhenbin Lin
+          </h1>
+          <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
+            Outside of work, I’m into automation, personal finance, and fitness. Basically, anything that
+            gets a little better every day.
+          </p>
+          <ul className="mt-5 space-y-1 font-medium">
+            <li>Software Engineer @ Capital One</li>
+            <li>MS CS @ Georgia Tech (in progress)</li>
+            <li>BS CS @ Stony Brook (Magna Cum Laude)</li>
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+              View resume
+            </Button>
+            <Button variant="secondary" href="#experience">
+              View experience
+            </Button>
           </div>
-
-          <div className="order-2 flex justify-center">
-            <div className="group rounded-full ring-4 ring-transparent transition-[box-shadow] duration-300 hover:ring-accent/40 motion-reduce:transition-none">
-              <img
-                src={avatar}
-                alt="Zhenbin Lin"
-                className="size-40 rounded-full border-4 border-border object-cover shadow-md sm:size-48 lg:size-64"
-                loading="eager"
-              />
-            </div>
-          </div>
+          <ul className="mt-6 flex gap-6">
+            {profiles.map(({ name, href, viewBox, path }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-navy"
+                >
+                  <svg viewBox={viewBox} className="size-5" fill="currentColor" aria-hidden="true">
+                    <path d={path} />
+                  </svg>
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <details className="group mt-20 rounded-xl border border-border bg-background">
-          <summary className="cursor-pointer list-none px-6 py-4 font-medium text-foreground transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center justify-between gap-2">
-              Beyond code — life moments
-              <span className="text-muted transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none">
-                ▾
-              </span>
-            </span>
-          </summary>
-          <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
-            <div className="overflow-hidden">
-              <div className="border-t border-border px-4 pb-6 pt-4">
-                <LifeCarousel />
-              </div>
-            </div>
-          </div>
-        </details>
+        <img
+          src={portrait}
+          alt="Zhenbin Lin in a navy blazer and white shirt"
+          width={720}
+          height={720}
+          className="portrait size-28 rounded-full object-cover max-md:order-first max-md:ml-2 md:size-64 lg:size-[22rem]"
+        />
       </div>
     </section>
   );
