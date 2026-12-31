@@ -16,7 +16,7 @@ export interface Experience {
   start: YearMonth;
   /** Leave out for a current role. */
   end?: YearMonth;
-  /** What the team or project was for, and your part in it. Results belong in the bullets. */
+  /** What the role was about, starting with a verb like "Building". Results belong in the bullets. */
   summary: string;
   bullets: string[];
   /** Shows the bullets without a click. */

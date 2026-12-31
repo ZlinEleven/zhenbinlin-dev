@@ -10,7 +10,7 @@ export const industryExperiences: Experience[] = [
     company: 'Capital One',
     role: 'Software Engineer, Technology Development Program',
     location: 'New York, NY',
-    summary: 'My team builds machine learning systems that assess risk in access decisions, and I work on the shared libraries, data sources, and monitoring behind them.',
+    summary: 'Building predictive access management systems',
     skills: ['Python', 'Terraform'],
     bullets: [
       'Built a shared Python event-publishing library with sync and async clients and a pluggable sliding-window rate limiter, then migrated 5 ML services onto it, retiring duplicated hand-rolled clients.',
@@ -27,7 +27,7 @@ export const industryExperiences: Experience[] = [
     company: 'Amazon',
     role: 'Software Development Engineer Intern',
     location: 'Seattle, WA',
-    summary: 'My team measured how well advertising works, and I built the system that finds the best designs for its regional experiments.',
+    summary: 'Building an experiment design system for advertising measurement',
     skills: ['Python', 'AWS', 'SageMaker', 'Ray'],
     bullets: [
       'Built a distributed evaluation pipeline on AWS SageMaker with Ray, parallelizing causal-inference workloads across a 10-node cluster to cut wall-clock runtime 91%.',
@@ -44,7 +44,7 @@ export const industryExperiences: Experience[] = [
     shortName: 'my Capital One internship',
     role: 'Software Engineering Intern',
     location: 'Richmond, VA',
-    summary: 'Automated transaction validation that cut operating costs by 80%',
+    summary: 'Building automated transaction validation for the OnePay platform',
     skills: ['AWS'],
     bullets: [
       'Architected an automated transaction validation system using AWS SQS, Lambda, and S3 events.',
@@ -60,7 +60,7 @@ export const industryExperiences: Experience[] = [
     company: 'Angi',
     role: 'Software Engineering Intern',
     location: 'New York, NY',
-    summary: 'Raised Google Search click-through rate by 12%',
+    summary: 'Building search and content features for a home services marketplace',
     skills: ['Spring Boot', 'GraphQL', 'Redis', 'Kubernetes', 'Jenkins'],
     bullets: [
       'Increased Google Search click-through rate by 12% by modifying JSON-LD schema for SEO and Google indexing.',
@@ -77,7 +77,7 @@ export const industryExperiences: Experience[] = [
     company: 'Palapa',
     role: 'Software Engineering Intern',
     location: 'New York, NY',
-    summary: 'Data cleanup service that reduced orphaned storage records by 99%',
+    summary: 'Building photo upload, storage, and management tools',
     skills: ['Firebase'],
     bullets: [
       'Optimized ingestion utilities for concurrent uploads and multiple file formats, boosting efficiency by 30%.',
@@ -95,7 +95,7 @@ export const campusExperiences: Experience[] = [
     end: '2025-05',
     company: 'Stony Brook University',
     role: 'Teaching Assistant, Foundation of Software Engineering (CSE 316)',
-    summary: 'Weekly office hours for a course on building web applications.',
+    summary: 'Helping students learn to build web applications',
     skills: [],
     bullets: [
       'Held weekly office hours and supported 160+ students in web development fundamentals.',
@@ -108,7 +108,7 @@ export const campusExperiences: Experience[] = [
     end: '2024-05',
     company: 'Stony Brook University',
     role: 'Teaching Assistant, System Fundamentals I (CSE 220)',
-    summary: 'Weekly office hours for a course on C, assembly, and how computers work.',
+    summary: 'Helping students learn C, assembly, and how computers work',
     skills: [],
     bullets: [
       'Held weekly office hours and supported 160+ students in systems-level programming.',
@@ -121,7 +121,7 @@ export const campusExperiences: Experience[] = [
     end: '2026-05',
     company: 'Stony Brook DoIT',
     role: 'Academic Technology Services Technician',
-    summary: 'My team supported the university’s teaching technology, and I helped faculty and staff use it.',
+    summary: 'Supporting the teaching technology used by faculty and staff',
     skills: [],
     bullets: [
       'Provided technical support across 50,000+ courses, mentored interns, and led workshops for 500+ faculty and staff.',
@@ -134,7 +134,7 @@ export const campusExperiences: Experience[] = [
     end: '2022-05',
     company: 'Overclock Robotics',
     role: 'Chief Executive Programmer and Vice Captain',
-    summary: 'A competitive VEX robotics team, where I led the programming.',
+    summary: 'Leading programming for a competitive VEX robotics team',
     skills: [],
     bullets: [
       'Led programming for VEX competition teams: NY State Champion in 2019–20 and 2021–22, and 2022 VEX Worlds Division Champion.',
