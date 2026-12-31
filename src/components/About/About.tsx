@@ -27,8 +27,8 @@ const About = () => {
             Zhenbin Lin
           </h1>
           <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
-            I’ve loved building things with code since my high school robotics days, and I still get the
-            same thrill from cracking a hard problem and watching it work.
+            Outside of work, I’m into automation, personal finance, and fitness. Basically, anything that
+            gets a little better every day.
           </p>
           <ul className="mt-5 space-y-1 font-medium">
             <li>Software Engineer @ Capital One</li>
