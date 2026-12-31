@@ -1,6 +1,5 @@
-import { sbuCourses } from '../../data/courses';
+import { gtCourses, sbuCourses } from '../../data/courses';
 import schools from '../../data/education';
-import { formatRange } from '../../lib/dates';
 import { Section } from '../layout';
 import Coursework from './Coursework';
 
@@ -23,7 +22,7 @@ const Education = () => {
             <p>
               {school.degree}, {school.location}
             </p>
-            <p>{formatRange(school.start, school.end)}</p>
+            <p>{school.dates}</p>
             <ul className="mt-4 space-y-1">
               {school.notes.map((note) => (
                 <li key={note}>{note}</li>
@@ -32,6 +31,7 @@ const Education = () => {
           </article>
         ))}
       </div>
+      <Coursework school="Georgia Tech" courses={gtCourses} />
       <Coursework school="Stony Brook" courses={sbuCourses} />
     </Section>
   );

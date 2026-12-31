@@ -77,7 +77,7 @@ const Skills = () => {
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div>
           <h3 className="text-lg font-semibold">Production</h3>
-          <p className="text-muted">Shipped in internships and side projects</p>
+          <p className="text-muted">Shipped at work and in side projects</p>
           <div
             className="mt-4 flex flex-wrap gap-2"
             onPointerLeave={(event) => preview(event, null)}

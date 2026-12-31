@@ -1,5 +1,14 @@
 import type { CoursesBySemester } from '../types';
 
+export const gtCourses: CoursesBySemester = {
+    "Fall 2026": [
+        {
+            title: "Knowledge-Based AI",
+            courseNum: "CS 7637",
+        },
+    ],
+};
+
 const sbuCourses: CoursesBySemester = {
     "Fall 2022 (Freshman)": [
         {

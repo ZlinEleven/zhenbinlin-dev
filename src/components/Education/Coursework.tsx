@@ -17,16 +17,23 @@ const Coursework = ({ school, courses }: CourseworkProps) => {
               <h4 className="mb-1 text-muted">{semester}</h4>
               {semesterCourses
                 .filter((course) => course.courseNum)
-                .map((course) => (
-                  <details key={course.courseNum} className="disclosure border-b border-line">
-                    <summary className="py-2.5">
+                .map((course) =>
+                  course.desc ? (
+                    <details key={course.courseNum} className="disclosure border-b border-line">
+                      <summary className="py-2.5">
+                        <span className="flex-1">{course.title}</span>
+                        <span className="text-muted">{course.courseNum}</span>
+                        <span className="w-6">{course.grade}</span>
+                      </summary>
+                      <p className="max-w-prose pb-4 text-muted">{course.desc}</p>
+                    </details>
+                  ) : (
+                    <p key={course.courseNum} className="flex gap-3 border-b border-line py-2.5">
                       <span className="flex-1">{course.title}</span>
                       <span className="text-muted">{course.courseNum}</span>
-                      <span className="w-6">{course.grade}</span>
-                    </summary>
-                    <p className="max-w-prose pb-4 text-muted">{course.desc}</p>
-                  </details>
-                ))}
+                    </p>
+                  ),
+                )}
             </section>
           ))}
       </div>

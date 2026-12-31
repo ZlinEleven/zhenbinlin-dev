@@ -9,11 +9,12 @@ export const industryExperiences: Experience[] = [
     company: 'Capital One',
     role: 'Software Engineer, Technology Development Program',
     location: 'New York, NY',
-    summary: 'Shared Python library designed for use across 5 services',
-    skills: ['Python'],
+    summary: 'Shared Python event-publishing library, with 5 ML services migrated onto it',
+    skills: ['Python', 'Terraform'],
     bullets: [
-      'Built a shared Python library for publishing event data to a company-wide ingestion platform, with sync, async, and fire-and-forget modes behind a unified rate limiter. It is designed to replace duplicated logic across 5 services.',
-      'Led technical scoping for a multi-quarter data-pipeline migration onto a centrally managed platform, auditing usage across 5 codebases and aligning scope with engineering leadership.',
+      'Built a shared Python event-publishing library with sync and async clients and a pluggable sliding-window rate limiter, then migrated 5 ML services onto it, retiring duplicated hand-rolled clients.',
+      'Led technical scoping for a multi-quarter migration from 15 siloed SailPoint tables to 5 curated data products for access approvals, entitlements, and HR data, defining requirements and risks across 16 downstream consumers.',
+      'Researched and integrated Observability-as-Code for the team, migrated 16 manually created monitors to OpenTofu/Terraform, and built an AI agent skill for creating new monitors and dashboards.',
     ],
   },
   {
@@ -27,9 +28,9 @@ export const industryExperiences: Experience[] = [
     summary: 'Distributed evaluation pipeline that cut runtime by 91%',
     skills: ['AWS', 'SageMaker', 'Ray'],
     bullets: [
-      'Built a distributed evaluation pipeline on AWS SageMaker with Ray, parallelizing causal-inference workloads across a 10-node cluster to cut wall-clock runtime by 91%.',
-      'Designed a config-driven, pluggable exploration engine that scaled candidate generation from about 5 hand-crafted designs a day to 200+ automated per run, a 40x throughput gain.',
-      'Devised a novel randomization-inference method that uses candidate designs as the null distribution, matching Bayesian accuracy 5.3x faster while enabling minimum-detectable-effect calculations.',
+      'Built a distributed evaluation pipeline on AWS SageMaker with Ray, parallelizing causal-inference workloads across a 10-node cluster to cut wall-clock runtime 91%.',
+      'Designed a config-driven, pluggable exploration engine that scaled candidate generation from ~5 hand-crafted designs/day to 200+ automated per run — a 40x throughput gain.',
+      'Devised a novel randomization-inference method using candidate designs as the null distribution, matching Bayesian accuracy 5.3x faster while enabling minimum-detectable-effect calculations.',
     ],
   },
   {
@@ -42,12 +43,11 @@ export const industryExperiences: Experience[] = [
     role: 'Software Engineering Intern',
     location: 'Richmond, VA',
     summary: 'Automated transaction validation that cut operating costs by 80%',
-    skills: ['AWS', 'Jest'],
+    skills: ['AWS'],
     bullets: [
-      'Architected an automated transaction validation system using AWS SQS, Lambda, and S3 events to streamline microservice communication.',
+      'Architected an automated transaction validation system using AWS SQS, Lambda, and S3 events.',
       'Eliminated manual data validation and replaced third-party dependencies, reducing operational costs by 80% and enabling real-time anomaly detection.',
-      'Integrated private SDP streams with OpenSearch, reducing data latency by 50% for the OnePay platform.',
-      'Maintained 100% test coverage using Jest across unit, integration, and E2E suites.',
+      'Integrated private data streams with OpenSearch, reducing data latency by 50% for the OnePay platform.',
     ],
   },
   {
@@ -92,7 +92,7 @@ export const campusExperiences: Experience[] = [
     start: '2025-01',
     end: '2025-05',
     company: 'Stony Brook University',
-    role: 'Teaching Assistant, Software Engineering (CSE 316)',
+    role: 'Teaching Assistant, Foundation of Software Engineering (CSE 316)',
     summary: 'Supported 160+ students in web development',
     skills: [],
     bullets: [
@@ -105,7 +105,7 @@ export const campusExperiences: Experience[] = [
     start: '2024-01',
     end: '2024-05',
     company: 'Stony Brook University',
-    role: 'Teaching Assistant, Systems Fundamentals (CSE 220)',
+    role: 'Teaching Assistant, System Fundamentals I (CSE 220)',
     summary: 'Supported 160+ students in systems-level programming',
     skills: [],
     bullets: [

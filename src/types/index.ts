@@ -41,8 +41,8 @@ export interface School {
   name: string;
   degree: string;
   location: string;
-  start: YearMonth;
-  end?: YearMonth;
+  /** Shown as written, since the resume gives a term for one school and months for the other. */
+  dates: string;
   notes: string[];
   logo: string;
   /** Background in the school's own colour. */

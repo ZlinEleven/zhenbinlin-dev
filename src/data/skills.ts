@@ -15,16 +15,16 @@ export const skills = [
   'Firebase',
   'Docker',
   'Kubernetes',
+  'Terraform',
   'Jenkins',
   'MongoDB',
   'Redis',
-  'Jest',
 ] as const;
 
 export type Skill = (typeof skills)[number];
 
 /** Listed without a "where I've used it" answer. */
 export const otherSkills = {
-  production: ['SQL', 'PostgreSQL', 'Git'],
-  familiar: ['JavaScript', 'C', 'C++', 'Bash', 'Kotlin', 'Golang', 'FastAPI', 'AWS CDK'],
+  production: ['SQL', 'PostgreSQL', 'Snowflake', 'AWS CDK', 'OpenTelemetry', 'Git'],
+  familiar: ['JavaScript', 'C', 'C++', 'Bash', 'Kotlin', 'Golang', 'FastAPI', 'Jest'],
 };

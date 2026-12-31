@@ -12,8 +12,8 @@ const About = () => {
             Zhenbin Lin
           </h1>
           <p className="mt-7 max-w-[36rem] text-xl leading-relaxed text-muted">
-            I build distributed systems that scale, from SageMaker evaluation pipelines at Amazon to
-            payments microservices at Capital One.
+            I’m a software engineer at Capital One in New York. Before that, I built a distributed
+            evaluation pipeline at Amazon.
           </p>
           <ul className="mt-5 space-y-1 font-medium">
             <li>Software Engineer @ Capital One</li>
