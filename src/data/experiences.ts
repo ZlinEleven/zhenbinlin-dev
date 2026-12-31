@@ -95,7 +95,7 @@ export const campusExperiences: Experience[] = [
     end: '2025-05',
     company: 'Stony Brook University',
     role: 'Teaching Assistant, Foundation of Software Engineering (CSE 316)',
-    summary: 'Helped students learn to build web applications',
+    summary: 'Office hours for a course on building web applications',
     skills: [],
     bullets: [
       'Held weekly office hours and supported 160+ students in web development fundamentals.',
@@ -108,7 +108,7 @@ export const campusExperiences: Experience[] = [
     end: '2024-05',
     company: 'Stony Brook University',
     role: 'Teaching Assistant, System Fundamentals I (CSE 220)',
-    summary: 'Helped students learn C, assembly, and how computers work',
+    summary: 'Office hours for a course on C, assembly, and how computers work',
     skills: [],
     bullets: [
       'Held weekly office hours and supported 160+ students in systems-level programming.',
@@ -121,7 +121,7 @@ export const campusExperiences: Experience[] = [
     end: '2026-05',
     company: 'Stony Brook DoIT',
     role: 'Academic Technology Services Technician',
-    summary: 'Supported the teaching technology used by faculty and staff',
+    summary: 'Teaching technology support for faculty and staff',
     skills: [],
     bullets: [
       'Provided technical support across 50,000+ courses, mentored interns, and led workshops for 500+ faculty and staff.',
@@ -134,7 +134,7 @@ export const campusExperiences: Experience[] = [
     end: '2022-05',
     company: 'Overclock Robotics',
     role: 'Chief Executive Programmer and Vice Captain',
-    summary: 'Led programming for a competitive VEX robotics team',
+    summary: 'Programming for a competitive VEX robotics team',
     skills: [],
     bullets: [
       'Led programming for VEX competition teams: NY State Champion in 2019–20 and 2021–22, and 2022 VEX Worlds Division Champion.',
