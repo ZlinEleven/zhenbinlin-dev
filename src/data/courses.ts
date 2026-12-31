@@ -5,6 +5,7 @@ export const gtCourses: CoursesBySemester = {
         {
             title: "Knowledge-Based AI",
             courseNum: "CS 7637",
+            grade: "A",
         },
     ],
 };

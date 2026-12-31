@@ -66,6 +66,14 @@
     @apply border-navy outline-none ring-2 ring-navy/20;
   }
 
+  .tag {
+    @apply rounded-md bg-navy-tint px-2 py-0.5 text-[0.9375rem] text-navy;
+  }
+
+  .on-navy .tag {
+    @apply bg-white/15 text-white;
+  }
+
   .skill {
     @apply rounded-lg border border-line bg-white px-3 py-1.5 font-medium transition-colors duration-100;
   }

@@ -5,15 +5,17 @@ interface DetailsProps {
   /** Always visible. Clicking anywhere on it opens the bullets. */
   children: ReactNode;
   bullets: string[];
+  /** Starts open. */
+  open?: boolean;
   /** Stays at the bottom of the card, open or closed. */
   footer?: ReactNode;
 }
 
 /** A card that shows the short version and opens for the rest. */
-const Details = ({ id, children, bullets, footer }: DetailsProps) => {
+const Details = ({ id, children, bullets, open, footer }: DetailsProps) => {
   return (
     <div className="card">
-      <details id={id}>
+      <details id={id} open={open}>
         <summary>
           {children}
           <span className="card-toggle">Details</span>

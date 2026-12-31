@@ -4,6 +4,7 @@ import type { Experience } from '../types';
 export const industryExperiences: Experience[] = [
   {
     id: 'capital-one',
+    open: true,
     icon: Package,
     start: '2026-08',
     company: 'Capital One',
@@ -19,6 +20,7 @@ export const industryExperiences: Experience[] = [
   },
   {
     id: 'amazon',
+    open: true,
     icon: Network,
     start: '2026-05',
     end: '2026-08',
@@ -26,7 +28,7 @@ export const industryExperiences: Experience[] = [
     role: 'Software Development Engineer Intern',
     location: 'Seattle, WA',
     summary: 'Distributed evaluation pipeline that cut runtime by 91%',
-    skills: ['AWS', 'SageMaker', 'Ray'],
+    skills: ['Python', 'AWS', 'SageMaker', 'Ray'],
     bullets: [
       'Built a distributed evaluation pipeline on AWS SageMaker with Ray, parallelizing causal-inference workloads across a 10-node cluster to cut wall-clock runtime 91%.',
       'Designed a config-driven, pluggable exploration engine that scaled candidate generation from ~5 hand-crafted designs/day to 200+ automated per run — a 40x throughput gain.',

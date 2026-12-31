@@ -19,7 +19,9 @@ export interface Experience {
   /** The one line people see before opening the details. */
   summary: string;
   bullets: string[];
-  /** Only skills the bullets back up. */
+  /** Shows the bullets without a click. */
+  open?: boolean;
+  /** Only skills this role really used. */
   skills: Skill[];
 }
 

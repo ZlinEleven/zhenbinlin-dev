@@ -21,6 +21,18 @@ const Links = ({ project }: { project: Project }) => {
   );
 };
 
+const Tech = ({ items }: { items: string[] }) => {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li key={item} className="tag">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+};
+
 const Projects = () => {
   const featured = projects.filter((project) => project.image);
   const others = projects.filter((project) => !project.image);
@@ -31,7 +43,7 @@ const Projects = () => {
         <article
           key={project.id}
           id={project.id}
-          className="grid on-navy scroll-mt-24 overflow-hidden rounded-2xl bg-navy text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+          className="grid on-navy scroll-mt-24 overflow-hidden rounded-2xl bg-navy text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
         >
           <div className="flex flex-col gap-5 p-6 sm:p-10">
             <div>
@@ -44,11 +56,11 @@ const Projects = () => {
               ))}
             </ul>
             <div className="space-y-4">
-              <p>{project.tech.join(', ')}</p>
+              <Tech items={project.tech} />
               <Links project={project} />
             </div>
           </div>
-          <div className="relative min-h-64 max-lg:order-first sm:min-h-96">
+          <div className="flex items-center p-6 pb-0 max-lg:order-first sm:p-10 sm:pb-0 lg:py-10 lg:pl-0">
             <img
               src={project.image}
               alt={`${project.title} home page`}
@@ -56,7 +68,7 @@ const Projects = () => {
               height={720}
               loading="lazy"
               decoding="async"
-              className="absolute left-6 top-6 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] rounded-tl-xl object-cover object-left-top sm:left-10 sm:top-10 sm:h-[calc(100%-2.5rem)] sm:w-[calc(100%-2.5rem)] lg:left-0 lg:w-full"
+              className="h-auto w-full rounded-xl"
             />
           </div>
         </article>
@@ -71,7 +83,9 @@ const Projects = () => {
           >
             <h3 className="text-xl font-semibold">{project.title}</h3>
             <p className="mt-1 font-medium">{project.summary}</p>
-            <p className="mt-3 text-muted">{project.tech.join(', ')}</p>
+            <div className="mt-4">
+              <Tech items={project.tech} />
+            </div>
           </Details>
         ))}
       </div>
