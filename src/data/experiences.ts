@@ -10,7 +10,7 @@ export const industryExperiences: Experience[] = [
     company: 'Capital One',
     role: 'Software Engineer, Technology Development Program',
     location: 'New York, NY',
-    summary: 'Building predictive access management systems',
+    summary: 'Predictive access management systems',
     skills: ['Python', 'Terraform'],
     bullets: [
       'Built a shared Python event-publishing library with sync and async clients and a pluggable sliding-window rate limiter, then migrated 5 ML services onto it, retiring duplicated hand-rolled clients.',
@@ -27,7 +27,7 @@ export const industryExperiences: Experience[] = [
     company: 'Amazon',
     role: 'Software Development Engineer Intern',
     location: 'Seattle, WA',
-    summary: 'Built an experiment design system for advertising measurement',
+    summary: 'Experiment design system for advertising measurement',
     skills: ['Python', 'AWS', 'SageMaker', 'Ray'],
     bullets: [
       'Built a distributed evaluation pipeline on AWS SageMaker with Ray, parallelizing causal-inference workloads across a 10-node cluster to cut wall-clock runtime 91%.',
@@ -44,7 +44,7 @@ export const industryExperiences: Experience[] = [
     shortName: 'my Capital One internship',
     role: 'Software Engineering Intern',
     location: 'Richmond, VA',
-    summary: 'Built automated transaction validation for the OnePay platform',
+    summary: 'Automated transaction validation for the OnePay platform',
     skills: ['AWS'],
     bullets: [
       'Architected an automated transaction validation system using AWS SQS, Lambda, and S3 events.',
@@ -60,7 +60,7 @@ export const industryExperiences: Experience[] = [
     company: 'Angi',
     role: 'Software Engineering Intern',
     location: 'New York, NY',
-    summary: 'Built search and content features for a home services marketplace',
+    summary: 'Search and content features for a home services marketplace',
     skills: ['Spring Boot', 'GraphQL', 'Redis', 'Kubernetes', 'Jenkins'],
     bullets: [
       'Increased Google Search click-through rate by 12% by modifying JSON-LD schema for SEO and Google indexing.',
@@ -77,7 +77,7 @@ export const industryExperiences: Experience[] = [
     company: 'Palapa',
     role: 'Software Engineering Intern',
     location: 'New York, NY',
-    summary: 'Built photo upload, storage, and management tools',
+    summary: 'Photo upload, storage, and management tools',
     skills: ['Firebase'],
     bullets: [
       'Optimized ingestion utilities for concurrent uploads and multiple file formats, boosting efficiency by 30%.',
